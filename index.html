@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>디자인탁 | 가벽 목공·욕실·주방·상가·주택 인테리어</title>
-<meta name="description" content="디자인탁(DESIGN TAK) — 금천·관악·구로·광명·송파 등 서울·수도권에서 가벽 목공사, 부분·욕실·주방 리모델링, 상가·주택 인테리어를 시공합니다. 숨고 별점 5.0(리뷰 77건) · 경력 28년 · 롯데월드 민속박물관 메인게이트·인천공항공사·군부대 시공 실적.">
+<meta name="description" content="디자인탁(DESIGN TAK) — 금천·관악·구로·광명·송파 등 서울·수도권에서 가벽 목공사, 금속공사(라운드 유리·금속 파티션), 부분·욕실·주방 리모델링, 상가·주택 인테리어를 시공합니다. 숨고 별점 5.0(리뷰 77건) · 경력 28년 · 롯데월드 민속박물관 메인게이트·인천공항공사·군부대 시공 실적.">
 <meta name="theme-color" content="#EEE5D6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191714" media="(prefers-color-scheme: dark)">
 <style>
@@ -487,7 +487,7 @@ a{ color: inherit; }
 .ops-row dt{ font-size: .82rem; font-weight: 600; color: var(--ink-3); }
 .ops-row dd{ margin: 0; font-size: .92rem; font-weight: 600; color: var(--ink); line-height: 1.55; word-break: keep-all; }
 
-/* ---------- 포트폴리오 샘플 자리 ---------- */
+/* ---------- 포트폴리오 · 실제 시공 현장 ---------- */
 .slots{
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 20px;
 }
@@ -514,28 +514,13 @@ a{ color: inherit; }
 .slot-art{
   position: relative; display: block;
   width: 100%; min-width: 0;
-  aspect-ratio: 16 / 11.2;
+  aspect-ratio: 4 / 3;
   background: var(--art-bg);
   border: 1px solid var(--line);
   border-radius: 2px;
-  padding: 8px 10px 6px;
   overflow: hidden;
 }
-.slot-flag{
-  position: absolute; top: 10px; left: 10px; z-index: 1;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 9px;
-  background: var(--surface);
-  border: 1px solid var(--line-2);
-  border-radius: 2px;
-  font-size: .8rem; font-weight: 700; color: var(--ink-2);
-  letter-spacing: .01em; line-height: 1.4;
-  max-width: calc(100% - 20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.flag-dot{
-  width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: 0 0 auto;
-}
-.slot-svg{ display: block; width: 100%; height: 100%; padding-top: 34px; }
+.slot-img{ display: block; width: 100%; height: 100%; object-fit: cover; }
 .slot-meta{
   display: flex; flex-direction: column; flex: 1;
   padding: 14px 6px 0; min-width: 0;
@@ -554,6 +539,18 @@ a{ color: inherit; }
 }
 .slot-more svg{ width: 16px; height: 16px; flex: 0 0 auto; transition: transform .15s ease; }
 .slot:hover .slot-more svg{ transform: translateX(3px); }
+@media (min-width: 700px){
+  /* 5번째 카드 — 한 줄 전체를 쓰는 가로형 카드 */
+  .slot-feat{
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    align-items: stretch; column-gap: 4px;
+  }
+  .slot-feat .slot-art{ align-self: stretch; }
+  .slot-feat .slot-meta{ padding: 20px 22px 12px; justify-content: center; }
+  .slot-feat .slot-title{ font-size: 1.5rem; line-height: 1.3; }
+  .slot-feat .slot-sub{ font-size: .96rem; margin-bottom: 18px; }
+}
 
 .sv-num{
   font-family: var(--font-num); font-weight: 600; letter-spacing: .05em;
@@ -816,31 +813,30 @@ a{ color: inherit; }
   margin: 4px 0 6px; word-break: keep-all;
 }
 .sheet-sub{ margin: 0 0 16px; font-size: .95rem; color: var(--ink-2); word-break: keep-all; }
-.sheet-art{
-  background: var(--art-bg); border: 1px solid var(--line); border-radius: 2px;
-  padding: 10px; margin-bottom: 18px;
+.sheet-gallery{ display: grid; gap: 10px; margin-bottom: 18px; }
+.shot{
+  margin: 0; background: var(--field-bg);
+  border: 1px solid var(--line); border-radius: 2px; overflow: hidden;
 }
-.sheet-art svg{ width: 100%; height: auto; display: block; }
+.shot img{ display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--art-bg); }
+.shot figcaption{
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 0; padding: 8px 12px 9px; border-top: 1px solid var(--line);
+  font-size: .88rem; font-weight: 600; color: var(--ink); line-height: 1.5; word-break: keep-all;
+}
+.shot-no{
+  font-family: var(--font-num); font-weight: 700; font-size: 1.02rem;
+  letter-spacing: .05em; color: var(--accent); line-height: 1;
+}
+@media (min-width: 560px){
+  .sheet-gallery{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shot:first-child{ grid-column: 1 / -1; }
+}
 .sheet-block{ margin-bottom: 16px; }
 .sheet-block h3{
   font-family: var(--font-display); font-weight: 600; font-size: 1.02rem;
   margin: 0 0 8px; letter-spacing: -0.01em; color: var(--ink);
   word-break: keep-all;
-}
-.photo-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: ph; }
-.photo-list li{
-  counter-increment: ph;
-  display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px;
-  align-items: start;
-  padding: 10px 12px;
-  background: var(--field-bg);
-  border: 1px solid var(--line); border-radius: 2px;
-  font-size: .93rem; color: var(--ink); line-height: 1.55; word-break: keep-all;
-}
-.photo-list li::before{
-  content: "0" counter(ph);
-  font-family: var(--font-num); font-weight: 600; font-size: 1.06rem;
-  letter-spacing: .05em; color: var(--accent); line-height: 1.4;
 }
 .sheet-info{ margin: 0; font-size: .93rem; color: var(--ink-2); line-height: 1.65; word-break: keep-all; }
 .sheet-note{ margin: 0 0 14px; font-size: .86rem; color: var(--ink-3); line-height: 1.6; word-break: keep-all; }
@@ -958,7 +954,7 @@ a{ color: inherit; }
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1 class="hero-title" id="heroTitle">보이지 않는 <span class="mark">마감</span>까지,<br>오래 편한 공간을 만듭니다</h1>
-        <p class="hero-lead"><strong>디자인탁</strong>은 금천·관악·구로·광명·송파 등 서울·수도권에서 가벽 목공사, 부분·욕실·주방 리모델링, 상가·주택 인테리어를 설계부터 마감까지 직접 챙기는 인테리어 스튜디오입니다.</p>
+        <p class="hero-lead"><strong>디자인탁</strong>은 금천·관악·구로·광명·송파 등 서울·수도권에서 가벽 목공사, 금속공사(라운드 유리·금속 파티션), 부분·욕실·주방 리모델링, 상가·주택 인테리어를 설계부터 마감까지 직접 챙기는 인테리어 스튜디오입니다.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#inquiry">무료 견적 문의</a>
           <a class="btn btn-ghost" href="#portfolio">시공 사례 보기</a>
@@ -1111,14 +1107,15 @@ a{ color: inherit; }
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title" id="servicesTitle">시공 분야</h2>
-        <p class="sec-count" id="svcCount" aria-live="polite">전체 6개</p>
+        <p class="sec-count" id="svcCount" aria-live="polite">전체 7개</p>
       </div>
-      <p class="sec-lead">디자인탁의 핵심 시공 여섯 가지입니다. 탭을 눌러 분야별로 골라 보세요.</p>
+      <p class="sec-lead">디자인탁의 핵심 시공 일곱 가지입니다. 탭을 눌러 분야별로 골라 보세요.</p>
 
       <div class="tabs-wrap">
         <div class="tabs" role="tablist" aria-label="시공 분야 분류">
           <button type="button" class="tab is-on" role="tab" aria-selected="true" aria-controls="svcList" tabindex="0" data-cat="all">전체</button>
           <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="part">목공·부분</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="metal">금속·파티션</button>
           <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="bath">욕실·주방</button>
           <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="living">상가·주택</button>
         </div>
@@ -1178,6 +1175,15 @@ a{ color: inherit; }
           <h3 class="svc-name">주택 인테리어</h3>
           <p class="svc-desc">아파트·주택 전체를 생활에 맞게. 도배·실내장식부터 욕실·주방, 수납 목공까지 한 팀이 챙깁니다.</p>
           <span class="svc-sub">도배·실내장식 · 욕실·주방 · 목공 · 부분 보수</span>
+        </li>
+        <li class="svc" data-cat="metal">
+          <div class="svc-top">
+            <span class="svc-tag">금속·파티션</span>
+            <span class="svc-no" aria-hidden="true">07</span>
+          </div>
+          <h3 class="svc-name">금속공사 · 유리·금속 파티션</h3>
+          <p class="svc-desc">라운드 유리 파티션과 금속 프레임 파티션 등 금속 공작물 설치. 일반 목공과 함께 한 팀이 설계·제작·시공합니다.</p>
+          <span class="svc-sub">라운드 유리 파티션 · 금속 파티션 · 금속공사 · 유리·창호</span>
         </li>
       </ul>
     </div>
@@ -1281,196 +1287,87 @@ a{ color: inherit; }
     </div>
   </section>
 
-  <!-- ============ 포트폴리오 샘플 자리 ============ -->
+  <!-- ============ 포트폴리오 · 실제 시공 현장 ============ -->
   <section class="section" id="portfolio" aria-labelledby="portfolioTitle">
     <div class="container">
       <div class="sec-head">
         <h2 class="sec-title" id="portfolioTitle">포트폴리오</h2>
-        <p class="sec-count">샘플 자리 4개</p>
+        <p class="sec-count">현장 사례 5개</p>
       </div>
-      <p class="sec-lead">지금은 예시 도면으로 표시한 <strong>사진 교체 자리</strong>입니다. 실제 현장 사진 3장과 공정 요약을 넣으면 시공 사례로 바뀝니다. 카드를 눌러 어떤 사진이 들어갈지 확인해 보세요.</p>
+      <p class="sec-lead"><strong>실제 시공 현장 사진</strong> · 카드를 누르면 공정별 사진 3장을 볼 수 있습니다.</p>
 
       <div class="slots">
 
-        <!-- 샘플 1 -->
+        <!-- 사례 1 — PT샵 아치 가벽 & 맞춤 수납 -->
         <button type="button" class="slot" data-slot="0" aria-haspopup="dialog">
           <span class="slot-art">
-            <span class="slot-flag"><span class="flag-dot" aria-hidden="true"></span>사진 교체 자리 · 현장 사진 3장</span>
-            <svg class="slot-svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <path d="M14 170 H306" stroke="var(--sv-line)" stroke-width="1.2" opacity=".7" fill="none"/>
-              <!-- 샤워부스 1 -->
-              <rect x="56" y="16" width="88" height="152" fill="var(--sv-tile)" stroke="var(--sv-line)" stroke-width="1.4"/>
-              <g stroke="var(--sv-line)" stroke-width=".9" opacity=".75" fill="none">
-                <path d="M100 16 V168"/>
-                <path d="M56 54 H144"/>
-                <path d="M56 92 H144"/>
-                <path d="M56 130 H144"/>
-              </g>
-              <circle cx="100" cy="72" r="6" fill="none" stroke="var(--sv-accent)" stroke-width="1.8"/>
-              <path d="M100 78 V88 M90 88 H110" fill="none" stroke="var(--sv-accent)" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="100" cy="160" r="4" fill="var(--sv-accent)" opacity=".9"/>
-              <!-- 샤워부스 2 -->
-              <rect x="176" y="16" width="88" height="152" fill="var(--sv-tile)" stroke="var(--sv-line)" stroke-width="1.4"/>
-              <g stroke="var(--sv-line)" stroke-width=".9" opacity=".75" fill="none">
-                <path d="M220 16 V168"/>
-                <path d="M176 54 H264"/>
-                <path d="M176 92 H264"/>
-                <path d="M176 130 H264"/>
-              </g>
-              <circle cx="220" cy="72" r="6" fill="none" stroke="var(--sv-accent)" stroke-width="1.8"/>
-              <path d="M220 78 V88 M210 88 H230" fill="none" stroke="var(--sv-accent)" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="220" cy="160" r="4" fill="var(--sv-accent)" opacity=".9"/>
-              <!-- 유리 파티션 -->
-              <path d="M144 24 V168 M176 24 V168" fill="none" stroke="var(--sv-soft)" stroke-width="1" stroke-dasharray="4 4"/>
-              <!-- 치수선 -->
-              <g stroke="var(--sv-accent)" stroke-width="1.1" fill="none">
-                <path d="M56 182 H264"/>
-                <path d="M56 177 V187"/>
-                <path d="M264 177 V187"/>
-                <path d="M280 16 V168"/>
-                <path d="M275 16 H285"/>
-                <path d="M275 168 H285"/>
-              </g>
-              <text x="160" y="197" text-anchor="middle" class="sv-num" font-size="11">600각 타일 × 2개소</text>
-              <text transform="rotate(-90 294 92)" x="294" y="92" text-anchor="middle" class="sv-num" font-size="11">2,200</text>
-            </svg>
+            <img class="slot-img" src="images/pt-arch-front.jpg" alt="PT샵 아치 가벽과 맞춤 수납장 완성 모습" width="1200" height="900" loading="lazy" decoding="async">
           </span>
           <span class="slot-meta">
             <span class="slot-cat">상가 인테리어</span>
-            <span class="slot-title">PT샵 샤워부스 600각 타일</span>
-            <span class="slot-sub">상업공간 · 샤워부스 2개소 · 벽·바닥 600각</span>
-            <span class="slot-more">무엇을 넣을지 보기
+            <span class="slot-title">PT샵 아치 가벽 &amp; 맞춤 수납</span>
+            <span class="slot-sub">상업공간 · 아치 가벽 · 맞춤 수납</span>
+            <span class="slot-more">사진 3장 보기
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </span>
           </span>
         </button>
 
-        <!-- 샘플 2 -->
+        <!-- 사례 2 — 샤워부스 600각 타일 & 유리 파티션 -->
         <button type="button" class="slot" data-slot="1" aria-haspopup="dialog">
           <span class="slot-art">
-            <span class="slot-flag"><span class="flag-dot" aria-hidden="true"></span>사진 교체 자리 · 현장 사진 3장</span>
-            <svg class="slot-svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <path d="M14 168 H306" stroke="var(--sv-line)" stroke-width="1.2" opacity=".7" fill="none"/>
-              <!-- 벽 -->
-              <rect x="26" y="12" width="268" height="156" fill="var(--sv-paper)" stroke="var(--sv-line)" stroke-width="1.3"/>
-              <!-- 벽지 세로 줄무늬 -->
-              <path d="M40 13 V167 M53 13 V167 M66 13 V167 M79 13 V167 M92 13 V167 M105 13 V167 M118 13 V167 M131 13 V167 M144 13 V167 M157 13 V167 M170 13 V167 M183 13 V167 M196 13 V167 M209 13 V167 M222 13 V167 M235 13 V167 M248 13 V167 M261 13 V167 M274 13 V167" fill="none" stroke="var(--sv-stone-dark)" stroke-width="1.4" opacity=".55"/>
-              <!-- 액자 -->
-              <rect x="52" y="40" width="46" height="36" fill="var(--sv-tile)" stroke="var(--sv-line)" stroke-width="1.2"/>
-              <path d="M60 68 L72 54 L82 62 L90 50" fill="none" stroke="var(--sv-accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- 창 -->
-              <rect x="204" y="34" width="68" height="88" fill="var(--sv-tile)" stroke="var(--sv-line)" stroke-width="1.4"/>
-              <path d="M238 34 V122 M204 78 H272" fill="none" stroke="var(--sv-line)" stroke-width="1" opacity=".8"/>
-              <!-- 커튼 -->
-              <path d="M190 26 H286" fill="none" stroke="var(--sv-line)" stroke-width="1.6"/>
-              <circle cx="190" cy="26" r="2.5" fill="var(--sv-line)"/>
-              <circle cx="286" cy="26" r="2.5" fill="var(--sv-line)"/>
-              <path d="M198 27 L216 27 L212 124 L200 124 Z" fill="var(--sv-accent)" opacity=".28" stroke="var(--sv-accent)" stroke-width="1"/>
-              <path d="M204 32 L206 118 M210 32 L208 118" fill="none" stroke="var(--sv-accent)" stroke-width=".8" opacity=".6"/>
-              <path d="M270 27 L284 27 L284 124 L274 124 Z" fill="var(--sv-accent)" opacity=".28" stroke="var(--sv-accent)" stroke-width="1"/>
-              <path d="M276 32 L278 118 M281 32 L281 118" fill="none" stroke="var(--sv-accent)" stroke-width=".8" opacity=".6"/>
-              <!-- 소파 -->
-              <rect x="52" y="116" width="112" height="30" rx="5" fill="var(--sv-stone)" stroke="var(--sv-line)" stroke-width="1.3"/>
-              <path d="M60 130 H156 M64 118 V130 M152 118 V130" fill="none" stroke="var(--sv-line)" stroke-width="1.1"/>
-              <path d="M62 146 V166 M154 146 V166" fill="none" stroke="var(--sv-line)" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- 플로어 램프 -->
-              <path d="M180 168 V84 Q180 70 168 68" fill="none" stroke="var(--sv-line)" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M172 168 H188" fill="none" stroke="var(--sv-line)" stroke-width="2"/>
-              <circle cx="164" cy="68" r="5.5" fill="var(--sv-accent)" opacity=".55" stroke="var(--sv-accent)" stroke-width="1"/>
-            </svg>
+            <img class="slot-img" src="images/shower-done.jpg" alt="유리 파티션까지 마감한 샤워부스 완성 모습" width="1200" height="900" loading="lazy" decoding="async">
           </span>
           <span class="slot-meta">
-            <span class="slot-cat">주택 인테리어</span>
-            <span class="slot-title">아파트 도배·실내장식</span>
-            <span class="slot-sub">주거 · 벽지·도장 · 커튼과 소품</span>
-            <span class="slot-more">무엇을 넣을지 보기
+            <span class="slot-cat">욕실 리모델링</span>
+            <span class="slot-title">샤워부스 600각 타일 &amp; 유리 파티션</span>
+            <span class="slot-sub">욕실 · 샤워부스 2개소 · 600각 타일 · 유리 파티션</span>
+            <span class="slot-more">사진 3장 보기
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </span>
           </span>
         </button>
 
-        <!-- 샘플 3 -->
+        <!-- 사례 3 — 금속·유리 파티션 & 상가 철거 -->
         <button type="button" class="slot" data-slot="2" aria-haspopup="dialog">
           <span class="slot-art">
-            <span class="slot-flag"><span class="flag-dot" aria-hidden="true"></span>사진 교체 자리 · 현장 사진 3장</span>
-            <svg class="slot-svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <path d="M14 170 H306" stroke="var(--sv-line)" stroke-width="1.2" opacity=".7" fill="none"/>
-              <!-- 붙박이장 -->
-              <rect x="62" y="12" width="196" height="7" fill="var(--sv-stone)" stroke="var(--sv-line)" stroke-width="1.3"/>
-              <rect x="66" y="16" width="188" height="154" fill="var(--sv-paper)" stroke="var(--sv-line)" stroke-width="1.5"/>
-              <path d="M66 158 H254 M160 23 V158" fill="none" stroke="var(--sv-line)" stroke-width="1.2"/>
-              <!-- 왼쪽 선반 -->
-              <path d="M66 64 H160 M66 106 H160" fill="none" stroke="var(--sv-line)" stroke-width="1.2"/>
-              <g fill="var(--sv-stone)" stroke="var(--sv-line)" stroke-width=".9">
-                <rect x="76" y="42" width="5" height="22"/>
-                <rect x="83" y="46" width="5" height="18"/>
-                <rect x="90" y="40" width="6" height="24"/>
-              </g>
-              <rect x="112" y="82" width="36" height="24" fill="var(--sv-tile)" stroke="var(--sv-line)" stroke-width="1.1"/>
-              <path d="M125 88 H135" fill="none" stroke="var(--sv-line)" stroke-width="1.4" stroke-linecap="round"/>
-              <rect x="78" y="126" width="40" height="32" rx="2" fill="var(--sv-stone)" stroke="var(--sv-line)" stroke-width="1.1"/>
-              <path d="M78 138 H118 M78 148 H118" fill="none" stroke="var(--sv-line)" stroke-width=".9" opacity=".5"/>
-              <!-- 오른쪽 서랍 -->
-              <path d="M160 64 H254 M160 106 H254" fill="none" stroke="var(--sv-line)" stroke-width="1.2"/>
-              <g fill="none" stroke="var(--sv-accent)" stroke-width="3" stroke-linecap="round">
-                <path d="M198 44 H216"/>
-                <path d="M198 85 H216"/>
-                <path d="M198 132 H216"/>
-              </g>
-              <!-- 치수선 -->
-              <g stroke="var(--sv-accent)" stroke-width="1.1" fill="none">
-                <path d="M66 184 H254"/>
-                <path d="M66 179 V189"/>
-                <path d="M254 179 V189"/>
-              </g>
-              <text x="160" y="197" text-anchor="middle" class="sv-num" font-size="11">가벽 · 붙박이 맞춤 수납</text>
-            </svg>
+            <img class="slot-img" src="images/metal-partition.jpg" alt="조명이 켜진 금속 프레임 유리 파티션" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="slot-meta">
+            <span class="slot-cat">금속공사 · 파티션</span>
+            <span class="slot-title">금속·유리 파티션 &amp; 상가 철거</span>
+            <span class="slot-sub">상가 · 금속 프레임 유리 파티션 · 철거·골조</span>
+            <span class="slot-more">사진 3장 보기
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </span>
+        </button>
+
+        <!-- 사례 4 — 주거 가벽 목공사 & 방문 설치 -->
+        <button type="button" class="slot" data-slot="3" aria-haspopup="dialog">
+          <span class="slot-art">
+            <img class="slot-img" src="images/wood-door.jpg" alt="방문과 석고 가벽 마감이 끝난 주거 현장" width="1200" height="900" loading="lazy" decoding="async">
           </span>
           <span class="slot-meta">
             <span class="slot-cat">가벽 목공사</span>
-            <span class="slot-title">가벽과 붙박이 맞춤 수납</span>
-            <span class="slot-sub">목공 · 벽면 실측 · 가벽·수납장</span>
-            <span class="slot-more">무엇을 넣을지 보기
+            <span class="slot-title">주거 가벽 목공사 &amp; 방문 설치</span>
+            <span class="slot-sub">주거 · 가벽·방문 설치 · 석고 마감</span>
+            <span class="slot-more">사진 3장 보기
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </span>
           </span>
         </button>
 
-        <!-- 샘플 4 -->
-        <button type="button" class="slot" data-slot="3" aria-haspopup="dialog">
+        <!-- 사례 5 — 인천공항공사 어린이놀이시설 유지보수 (가로형 카드) -->
+        <button type="button" class="slot slot-feat" data-slot="4" aria-haspopup="dialog">
           <span class="slot-art">
-            <span class="slot-flag"><span class="flag-dot" aria-hidden="true"></span>사진 교체 자리 · 현장 사진 3장</span>
-            <svg class="slot-svg" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <!-- 벽체 (문 개구부 포함) -->
-              <path d="M118 44 H36 V176 H288 V44 H168" fill="none" stroke="var(--sv-line)" stroke-width="5" stroke-linejoin="miter"/>
-              <!-- 문 -->
-              <path d="M118 44 V92" fill="none" stroke="var(--sv-line)" stroke-width="2.2"/>
-              <path d="M168 44 A50 50 0 0 1 118 94" fill="none" stroke="var(--sv-soft)" stroke-width="1.2" stroke-dasharray="3 3"/>
-              <!-- 창 -->
-              <rect x="38" y="92" width="12" height="42" fill="var(--sv-tile)" stroke="var(--sv-line)" stroke-width="1.6"/>
-              <path d="M44 92 V134" fill="none" stroke="var(--sv-line)" stroke-width="1"/>
-              <!-- 보수 구역 -->
-              <rect x="172" y="96" width="88" height="62" fill="var(--sv-accent)" opacity=".14"/>
-              <rect x="172" y="96" width="88" height="62" fill="none" stroke="var(--sv-accent)" stroke-width="1.8" stroke-dasharray="6 4"/>
-              <g fill="none" stroke="var(--sv-accent)" stroke-width="1" opacity=".55">
-                <path d="M172 116 L192 96"/>
-                <path d="M172 134 L210 96"/>
-                <path d="M172 152 L228 96"/>
-                <path d="M184 158 L246 96"/>
-                <path d="M202 158 L260 100"/>
-                <path d="M220 158 L260 118"/>
-                <path d="M238 158 L260 136"/>
-                <path d="M256 158 L260 154"/>
-              </g>
-              <path d="M216 158 V186" fill="none" stroke="var(--sv-accent)" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="216" y="197" text-anchor="middle" class="sv-num" font-size="11">부분 보수 구역</text>
-            </svg>
+            <img class="slot-img" src="images/airport-eddy.jpg" alt="디자인탁 실장이 인천공항공사 어린이놀이시설 조형물을 직접 보수하는 모습" width="1200" height="1600" loading="lazy" decoding="async">
           </span>
           <span class="slot-meta">
-            <span class="slot-cat">욕실·주방 리모델링</span>
-            <span class="slot-title">욕실·주방 부분 리모델링</span>
-            <span class="slot-sub">부분 보수 · 방수·타일·수전 교체</span>
-            <span class="slot-more">무엇을 넣을지 보기
+            <span class="slot-cat">공공기관 · 유지보수</span>
+            <span class="slot-title">인천공항공사 어린이놀이시설 유지보수</span>
+            <span class="slot-sub">실장 직접 상담 · 현장 시공</span>
+            <span class="slot-more">사진 3장 보기
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
             </span>
           </span>
@@ -1617,6 +1514,7 @@ a{ color: inherit; }
             <legend class="f-label">시공 항목 <span class="f-hint">여러 개 선택 가능</span></legend>
             <div class="chips">
               <label class="chip"><input type="checkbox" name="service" value="가벽 목공사"><span>가벽 목공사</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="금속공사 · 파티션"><span>금속공사 · 파티션</span></label>
               <label class="chip"><input type="checkbox" name="service" value="부분 리모델링"><span>부분 리모델링</span></label>
               <label class="chip"><input type="checkbox" name="service" value="욕실 리모델링"><span>욕실 리모델링</span></label>
               <label class="chip"><input type="checkbox" name="service" value="주방 리모델링"><span>주방 리모델링</span></label>
@@ -1689,7 +1587,7 @@ a{ color: inherit; }
           <span class="brand-en">DESIGN TAK</span>
           <span class="brand-ko">디자인탁</span>
         </div>
-        <p>금천·관악·구로·광명·송파 등 서울·수도권에서<br>가벽 목공사 · 욕실·주방 리모델링 · 상가·주택 인테리어 · 부분 리모델링을 시공합니다.</p>
+        <p>금천·관악·구로·광명·송파 등 서울·수도권에서<br>가벽 목공사 · 금속공사(라운드 유리·금속 파티션) · 욕실·주방 리모델링 · 상가·주택 인테리어 · 부분 리모델링을 시공합니다.</p>
         <div class="foot-contact">
           <a class="tel" href="tel:01066890230">010-6689-0230</a>
           <span class="foot-email">designtak01@gmail.com</span>
@@ -1741,24 +1639,16 @@ a{ color: inherit; }
       </button>
     </div>
 
-    <div class="sheet-art" id="sheetArt"></div>
-
-    <div class="sheet-block">
-      <h3>사진 교체 예정 · 현장 사진 3장 + 공정 요약</h3>
-      <ol class="photo-list" id="sheetPhotos"></ol>
-    </div>
+    <div class="sheet-gallery" id="sheetGallery"></div>
 
     <div class="sheet-block">
       <h3>함께 적으면 좋은 정보</h3>
       <p class="sheet-info" id="sheetInfo"></p>
     </div>
 
-    <p class="sheet-note">지금 그림은 자리 표시용 예시 도면입니다. 위 순서대로 사진을 보내 주시면 이 카드에 실제 시공 사례로 반영됩니다.</p>
+    <p class="sheet-note" id="sheetNote"></p>
 
-    <a class="btn btn-primary sheet-link" data-slot-link="0" href="prompt:디자인탁 페이지 포트폴리오 1번 자리에 PT샵 샤워부스 600각 타일 현장 사진을 넣고 싶어요" hidden>이 자리에 현장 사진 넣기 요청</a>
-    <a class="btn btn-primary sheet-link" data-slot-link="1" href="prompt:디자인탁 페이지 포트폴리오 2번 자리에 주택 도배·실내장식 현장 사진을 넣고 싶어요" hidden>이 자리에 현장 사진 넣기 요청</a>
-    <a class="btn btn-primary sheet-link" data-slot-link="2" href="prompt:디자인탁 페이지 포트폴리오 3번 자리에 가벽 목공·맞춤 수납 현장 사진을 넣고 싶어요" hidden>이 자리에 현장 사진 넣기 요청</a>
-    <a class="btn btn-primary sheet-link" data-slot-link="3" href="prompt:디자인탁 페이지 포트폴리오 4번 자리에 욕실·주방 리모델링 현장 사진을 넣고 싶어요" hidden>이 자리에 현장 사진 넣기 요청</a>
+    <a class="btn btn-primary sheet-link" id="sheetInquiryLink" href="#inquiry">이 공정으로 견적 문의하기</a>
   </div>
 </div>
 
@@ -1781,7 +1671,7 @@ a{ color: inherit; }
   var tabs = $$('.tab');
   var svcs = $$('.svc');
   var countEl = $('#svcCount');
-  var CAT_LABEL = { all: '전체', part: '목공·부분', bath: '욕실·주방', living: '상가·주택' };
+  var CAT_LABEL = { all: '전체', part: '목공·부분', metal: '금속·파티션', bath: '욕실·주방', living: '상가·주택' };
 
   function filterServices(cat){
     if(!CAT_LABEL[cat]) cat = 'all';
@@ -1822,49 +1712,62 @@ a{ color: inherit; }
   var SLOTS = [
     {
       cat: '상가 인테리어',
-      title: 'PT샵 샤워부스 600각 타일',
-      sub: '상업공간 · 샤워부스 2개소 · 벽·바닥 600각',
+      title: 'PT샵 아치 가벽 & 맞춤 수납',
+      sub: '상업공간 · 아치 가벽 · 맞춤 수납',
       photos: [
-        '시공 전 — 방수 마감된 샤워부스 벽면과 배수구 위치',
-        '시공 중 — 600각 타일 붙임, 코너 마감(비드·졸리컷)',
-        '시공 완료 — 줄눈(매지)과 배수 구배까지 마친 모습'
+        { src: 'images/pt-arch-front.jpg', cap: '완성 정면', alt: 'PT샵 아치 가벽과 맞춤 수납장 완성 모습' },
+        { src: 'images/pt-arch-corridor.jpg', cap: '아치 복도', alt: '아치 가벽이 이어지는 PT샵 복도' },
+        { src: 'images/pt-arch-framing.jpg', cap: '시공 과정 · 아치 골조', alt: '도장 전 MDF 아치 가벽 골조' }
       ],
-      info: '규격(가로 1,200 × 세로 2,200 × 높이 2,200mm, 2개소), 타일 600×600mm, 방수 바탕, 공정 기간, 현장 위치(동 단위).'
+      info: '현장 위치(동 단위), 아치 크기(가로×세로), 사용 자재(도장·수납장), 공정 기간.'
     },
     {
-      cat: '주택 인테리어',
-      title: '아파트 도배·실내장식',
-      sub: '주거 · 벽지·도장 · 커튼과 소품',
+      cat: '욕실 리모델링',
+      title: '샤워부스 600각 타일 & 유리 파티션',
+      sub: '욕실 · 샤워부스 2개소 · 600각 타일 · 유리 파티션',
       photos: [
-        '시공 전 — 벽지 들뜸·오염 상태, 창과 커튼 위치',
-        '시공 중 — 벽지 붙임·이음새, 도장 마감 과정',
-        '시공 완료 — 커튼·소품까지 세팅한 거실·방 전경'
+        { src: 'images/shower-done.jpg', cap: '완성', alt: '유리 파티션까지 마감한 샤워부스 완성 모습' },
+        { src: 'images/shower-tile.jpg', cap: '600각 타일 레벨링', alt: '레벨링 클립으로 600각 타일을 시공하는 모습' },
+        { src: 'images/shower-waterproof.jpg', cap: '방수 공사', alt: '샤워부스 벽면 방수 공사 모습' }
       ],
-      info: '평수, 사용 자재(합지·실크·수성 도장 등), 공정 기간, 창 방향과 채광, 거주 중 시공 여부.'
+      info: '샤워부스 규격(가로×세로×높이), 타일 600×600mm, 방수 바탕, 공정 기간, 현장 위치(동 단위).'
+    },
+    {
+      cat: '금속공사 · 파티션',
+      title: '금속·유리 파티션 & 상가 철거',
+      sub: '상가 · 금속 프레임 유리 파티션 · 철거·골조',
+      photos: [
+        { src: 'images/metal-partition.jpg', cap: '완성', alt: '조명이 켜진 금속 프레임 유리 파티션' },
+        { src: 'images/office-demo.jpg', cap: '가벽 철거', alt: '기존 가벽을 철거하는 상가 현장' },
+        { src: 'images/office-stud.jpg', cap: '스터드 골조', alt: '철거 후 스터드 골조를 세운 현장' }
+      ],
+      info: '현장 위치(동 단위), 파티션 규격과 유리 사양, 철거 범위, 공정 기간.'
     },
     {
       cat: '가벽 목공사',
-      title: '가벽과 붙박이 맞춤 수납',
-      sub: '목공 · 벽면 실측 · 가벽·수납장',
+      title: '주거 가벽 목공사 & 방문 설치',
+      sub: '주거 · 가벽·방문 설치 · 석고 마감',
       photos: [
-        '설계 도면 — 실측 치수와 가벽·수납 구조 스케치',
-        '제작·설치 중 — 가벽 골조와 목공 설치 과정',
-        '완성 — 문을 닫은 모습과 수납장 내부 정리'
+        { src: 'images/wood-door.jpg', cap: '방문·석고 마감', alt: '방문과 석고 가벽 마감이 끝난 주거 현장' },
+        { src: 'images/wood-wall.jpg', cap: '가벽 프레임 시공', alt: '가벽 프레임과 석고 마감을 확인하는 현장' },
+        { src: 'images/wood-curve.jpg', cap: '곡면 석고 가벽', alt: '곡면으로 마감한 석고 가벽' }
       ],
-      info: '치수(가로×세로×깊이), 자재(합판·페인트·경첩 등), 제작 기간, 수납 목적(옷장·팬트리·현관장).'
+      info: '치수(가로×세로×깊이), 자재(합판·석고·페인트·경첩 등), 제작 기간, 거주 중 시공 여부.'
     },
     {
-      cat: '욕실·주방 리모델링',
-      title: '욕실·주방 부분 리모델링',
-      sub: '부분 보수 · 방수·타일·수전 교체',
+      cat: '공공기관 · 유지보수',
+      title: '인천공항공사 어린이놀이시설 유지보수',
+      sub: '실장 직접 상담 · 현장 시공',
       photos: [
-        '보수 전 — 손상·들뜸·노후 상태를 찍은 사진',
-        '보수 중 — 철거·방수·타일 재시공 과정',
-        '보수 후 — 같은 각도에서 찍은 완료 사진'
+        { src: 'images/airport-eddy.jpg', cap: '조형물 정밀 보수', alt: '디자인탁 실장이 어린이놀이시설 조형물을 직접 보수하는 모습' },
+        { src: 'images/airport-pororo.jpg', cap: '인천공항공사 출입증 · 현장 보수', alt: '인천공항공사 출입증을 착용하고 조형물을 보수하는 모습' },
+        { src: 'images/airport-repair.jpg', cap: '내부 설비·마감 보수', alt: '어린이놀이시설 내부 설비와 마감을 보수하는 모습' }
       ],
-      info: '보수 부위와 범위, 사용 자재, 작업 기간, 거주 중 가능 여부.'
+      info: '현장 위치(기관 단위), 보수 부위와 범위, 사용 자재, 작업 기간.',
+      note: '디자인탁 실장이 직접 상담부터 현장 보수·마감까지 챙깁니다.'
     }
   ];
+  var DEFAULT_NOTE = '실제 시공 현장 사진입니다. 같은 현장의 추가 사진이나 견적은 전화 010-6689-0230으로 문의해 주세요.';
 
   var layer = $('#sheetLayer');
   var sheet = $('#sheet');
@@ -1873,10 +1776,10 @@ a{ color: inherit; }
   var sheetCat = $('#sheetCat');
   var sheetTitle = $('#sheetTitle');
   var sheetSub = $('#sheetSub');
-  var sheetArt = $('#sheetArt');
-  var sheetPhotos = $('#sheetPhotos');
+  var sheetGallery = $('#sheetGallery');
   var sheetInfo = $('#sheetInfo');
-  var slotLinks = $$('.sheet-link');
+  var sheetNote = $('#sheetNote');
+  var sheetInquiryLink = $('#sheetInquiryLink');
   var lastFocus = null;
   var closeTimer = null;
 
@@ -1888,30 +1791,30 @@ a{ color: inherit; }
     sheetCat.textContent = d.cat;
     sheetTitle.textContent = d.title;
     sheetSub.textContent = d.sub;
-
-    sheetPhotos.textContent = '';
-    d.photos.forEach(function(p){
-      var li = document.createElement('li');
-      li.textContent = p;
-      sheetPhotos.appendChild(li);
-    });
     sheetInfo.textContent = d.info;
+    if(sheetNote) sheetNote.textContent = d.note ? d.note + ' 실제 시공 현장 사진입니다.' : DEFAULT_NOTE;
 
-    sheetArt.textContent = '';
-    var card = $('.slot[data-slot="' + i + '"]');
-    var svg = card ? card.querySelector('.slot-svg') : null;
-    if(svg){
-      var clone = svg.cloneNode(true);
-      clone.removeAttribute('class');
-      clone.removeAttribute('aria-hidden');
-      clone.setAttribute('role', 'img');
-      clone.setAttribute('aria-label', d.title + ' 예시 도면');
-      sheetArt.appendChild(clone);
+    if(sheetGallery){
+      sheetGallery.textContent = '';
+      d.photos.forEach(function(p, idx){
+        var fig = document.createElement('figure');
+        fig.className = 'shot';
+        var img = document.createElement('img');
+        img.src = p.src;
+        img.alt = p.alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        var cap = document.createElement('figcaption');
+        var no = document.createElement('span');
+        no.className = 'shot-no';
+        no.textContent = '0' + (idx + 1);
+        cap.appendChild(no);
+        cap.appendChild(document.createTextNode(p.cap));
+        fig.appendChild(img);
+        fig.appendChild(cap);
+        sheetGallery.appendChild(fig);
+      });
     }
-
-    slotLinks.forEach(function(a){
-      a.hidden = (a.getAttribute('data-slot-link') !== String(i));
-    });
 
     lastFocus = trigger || document.activeElement;
     layer.hidden = false;
@@ -1940,6 +1843,7 @@ a{ color: inherit; }
   });
   if(sheetClose) sheetClose.addEventListener('click', closeSheet);
   if(backdrop) backdrop.addEventListener('click', closeSheet);
+  if(sheetInquiryLink) sheetInquiryLink.addEventListener('click', function(){ closeSheet(); });
 
   document.addEventListener('keydown', function(ev){
     if(!layer || layer.hidden) return;
