@@ -244,7 +244,13 @@ a{ color: inherit; }
 .hero-direct a:active{ color: var(--accent-deep); }
 
 .hero-fig{ margin: 0; min-width: 0; }
-.hero-svg{ width: 100%; height: auto; display: block; }
+.hero-photo-frame{
+  overflow: hidden; border-radius: 4px;
+  border: 1px solid var(--sv-line);
+  background: var(--bg-2);
+  box-shadow: 6px 6px 0 var(--sv-shadow, rgba(44,39,34,.08));
+}
+.hero-photo{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .hero-fig figcaption{
   margin-top: 10px; font-size: .8rem; color: var(--ink-3); line-height: 1.5;
   text-align: right; letter-spacing: .01em;
@@ -974,102 +980,10 @@ a{ color: inherit; }
       </div>
 
       <figure class="hero-fig">
-        <svg class="hero-svg" viewBox="0 0 420 320" role="img" aria-label="트래버틴 석재, 600각 타일, 월넛, 테라코타 샘플이 놓인 자재 샘플보드 도면">
-          <!-- 그림자 -->
-          <g class="sv-shadow">
-            <rect x="13" y="20" width="168" height="292"/>
-            <rect x="191" y="20" width="156" height="150"/>
-            <rect x="191" y="214" width="156" height="100"/>
-          </g>
-
-          <!-- A. 트래버틴 석재 샘플 -->
-          <rect x="8" y="14" width="168" height="292" fill="var(--sv-stone)" stroke="var(--sv-line)" stroke-width="1.5"/>
-          <g fill="none" stroke="var(--sv-stone-dark)" stroke-width="1.2" opacity=".8">
-            <path d="M8 52 H176"/>
-            <path d="M8 92 H176"/>
-            <path d="M8 136 H176"/>
-            <path d="M8 178 H176"/>
-            <path d="M8 222 H176"/>
-            <path d="M8 262 H176"/>
-          </g>
-          <g fill="var(--sv-stone-dark)" opacity=".85">
-            <ellipse cx="42" cy="74" rx="7" ry="2.2"/>
-            <ellipse cx="112" cy="128" rx="11" ry="2.6"/>
-            <ellipse cx="66" cy="172" rx="5" ry="1.8"/>
-            <ellipse cx="138" cy="214" rx="8" ry="2.4"/>
-            <ellipse cx="34" cy="252" rx="6" ry="2"/>
-            <circle cx="92" cy="38" r="2"/>
-            <circle cx="150" cy="88" r="1.6"/>
-            <circle cx="24" cy="118" r="1.8"/>
-            <circle cx="118" cy="270" r="1.8"/>
-            <circle cx="58" cy="296" r="1.4"/>
-          </g>
-
-          <!-- B. 600각 타일 샘플 (3 × 3 모듈) -->
-          <rect x="186" y="14" width="156" height="150" fill="var(--sv-tile)" stroke="var(--sv-line)" stroke-width="1.5"/>
-          <g stroke="var(--sv-line)" stroke-width="1" opacity=".85">
-            <path d="M238 14 V164"/>
-            <path d="M290 14 V164"/>
-            <path d="M186 64 H342"/>
-            <path d="M186 114 H342"/>
-          </g>
-          <!-- 수전 심볼 -->
-          <g fill="none" stroke="var(--sv-accent)" stroke-width="2" stroke-linecap="round">
-            <circle cx="264" cy="85" r="8.5"/>
-            <path d="M264 93.5 V102"/>
-            <path d="M250 103 H278"/>
-          </g>
-
-          <!-- 치수선 -->
-          <g stroke="var(--sv-accent)" stroke-width="1.2">
-            <path d="M186 178 H342"/>
-            <path d="M186 172 V184"/>
-            <path d="M342 172 V184"/>
-          </g>
-          <text x="264" y="197" text-anchor="middle" class="sv-num" font-size="15">600 × 600</text>
-
-          <!-- C. 월넛 베니어 -->
-          <rect x="186" y="208" width="156" height="100" fill="var(--sv-walnut)" stroke="var(--sv-line)" stroke-width="1.5"/>
-          <g stroke="var(--sv-line)" stroke-width="1" opacity=".22">
-            <path d="M198 208 V308"/>
-            <path d="M210 208 V308"/>
-            <path d="M222 208 V308"/>
-            <path d="M234 208 V308"/>
-            <path d="M246 208 V308"/>
-            <path d="M258 208 V308"/>
-            <path d="M270 208 V308"/>
-            <path d="M282 208 V308"/>
-            <path d="M294 208 V308"/>
-            <path d="M306 208 V308"/>
-            <path d="M318 208 V308"/>
-            <path d="M330 208 V308"/>
-          </g>
-
-          <!-- D. 테라코타 샘플 -->
-          <g transform="rotate(7 344 266)">
-            <rect x="316" y="238" width="56" height="56" fill="var(--sv-accent)" stroke="var(--sv-line)" stroke-width="1.5"/>
-          </g>
-
-          <!-- 제도 자 (눈금) -->
-          <g stroke="var(--sv-soft)" stroke-width="1" opacity=".85" fill="none">
-            <path d="M398 14 V308"/>
-            <path d="M390 46 H398"/>
-            <path d="M390 74 H398"/>
-            <path d="M390 102 H398"/>
-            <path d="M390 130 H398"/>
-            <path d="M390 158 H398"/>
-            <path d="M390 186 H398"/>
-            <path d="M390 214 H398"/>
-            <path d="M390 242 H398"/>
-            <path d="M390 270 H398"/>
-            <path d="M390 298 H398"/>
-            <path d="M384 46 H398"/>
-            <path d="M384 130 H398"/>
-            <path d="M384 214 H398"/>
-            <path d="M384 298 H398"/>
-          </g>
-        </svg>
-        <figcaption>자재 샘플보드 — 트래버틴 · 600각 타일 · 월넛 · 테라코타</figcaption>
+        <div class="hero-photo-frame">
+          <img class="hero-photo" src="images/metal-partition.jpg" alt="디자인탁이 직접 시공한 금속·유리 파티션 완성 현장" width="1200" height="900" decoding="async">
+        </div>
+        <figcaption>금속·유리 파티션 실제 시공 현장</figcaption>
       </figure>
     </div>
   </section>
