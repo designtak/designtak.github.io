@@ -915,6 +915,10 @@ a{ color: inherit; }
   padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline;
 }
 .biz dt{ font-size: .82rem; color: var(--ink-2); font-weight: 600; }
+.biz-list{ display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px){ .biz-list{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.biz-card{ border: 1px solid var(--line); border-radius: 4px; padding: 14px 16px; background: var(--bg); }
+.biz-card-name{ margin: 0 0 8px; font-size: .96rem; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
 .biz dd{ margin: 0; font-size: .92rem; color: var(--ink); font-weight: 600; word-break: keep-all; line-height: 1.55; }
 .biz dd.num{ font-family: var(--font-num); font-size: 1.1rem; letter-spacing: .05em; font-weight: 600; }
 .entity-note{ margin: 10px 0 0; font-size: .82rem; color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
@@ -1510,20 +1514,28 @@ a{ color: inherit; }
       </div>
 
       <div class="entity">
-        <p class="entity-cap" id="entCap">사업자 정보 — 견적·계약 건에 따라 선택</p>
-        <div class="entity-toggle" role="group" aria-labelledby="entCap">
-          <button type="button" class="ent-btn is-on" data-entity="arcos" aria-pressed="true">디자인 스튜디오 아르코스</button>
-          <button type="button" class="ent-btn" data-entity="eduruner" aria-pressed="false">주식회사 에듀러너</button>
+        <p class="entity-cap" id="entCap">사업자 정보</p>
+        <div class="biz-list">
+          <div class="biz-card">
+            <p class="biz-card-name">디자인 스튜디오 아르코스</p>
+            <dl class="biz">
+              <div class="biz-row"><dt>대표</dt><dd>변유정</dd></div>
+              <div class="biz-row"><dt>사업자번호</dt><dd class="num">598-52-01067</dd></div>
+              <div class="biz-row"><dt>구분</dt><dd>일반과세자</dd></div>
+              <div class="biz-row"><dt>사업장</dt><dd>서울 금천구 독산로70다길 38, 104호</dd></div>
+            </dl>
+          </div>
+          <div class="biz-card">
+            <p class="biz-card-name">주식회사 에듀러너</p>
+            <dl class="biz">
+              <div class="biz-row"><dt>대표</dt><dd>변유정</dd></div>
+              <div class="biz-row"><dt>사업자번호</dt><dd class="num">119-86-58474</dd></div>
+              <div class="biz-row"><dt>구분</dt><dd>법인사업자</dd></div>
+              <div class="biz-row"><dt>사업장</dt><dd>서울 금천구 문성로5가길 14, 1층</dd></div>
+            </dl>
+          </div>
         </div>
-        <dl class="biz">
-          <div class="biz-row"><dt>상호</dt><dd id="bizName">디자인 스튜디오 아르코스</dd></div>
-          <div class="biz-row"><dt>대표</dt><dd>변유정</dd></div>
-          <div class="biz-row"><dt>사업자등록번호</dt><dd class="num" id="bizNo">598-52-01067</dd></div>
-          <div class="biz-row"><dt>과세 유형</dt><dd id="bizTax">일반과세자</dd></div>
-          <div class="biz-row"><dt>사업장</dt><dd id="bizAddr">서울특별시 금천구 독산로70다길 38, 104호(독산동)</dd></div>
-          <div class="biz-row"><dt>주요 공정</dt><dd id="bizScope">인테리어 디자인 · 도배 · 실내 장식 · 내장 목공</dd></div>
-        </dl>
-        <p class="entity-note">프로젝트 건에 따라 두 사업자 중 하나로 견적·계약합니다. 위 버튼을 누르면 표시가 바뀌고, 다음에 열 때도 그대로 유지됩니다.</p>
+        <p class="entity-note">공사 규모 및 공정에 따라 위 두 사업자 중 하나로 계약·세금계산서를 진행합니다.</p>
       </div>
     </div>
 
@@ -1961,60 +1973,6 @@ a{ color: inherit; }
   ['input', 'change'].forEach(function(evt){
     if(form) form.addEventListener(evt, onFieldChange);
   });
-
-  /* ---------- 사업자 정보 전환 ---------- */
-  var ENT = {
-    arcos: {
-      name: '디자인 스튜디오 아르코스',
-      no: '598-52-01067',
-      tax: '일반과세자',
-      addr: '서울특별시 금천구 독산로70다길 38, 104호(독산동)',
-      scope: '인테리어 디자인 · 도배 · 실내 장식 · 내장 목공'
-    },
-    eduruner: {
-      name: '주식회사 에듀러너',
-      no: '119-86-58474',
-      tax: '법인사업자',
-      addr: '서울특별시 금천구 문성로5가길 14, 1층(독산동)',
-      scope: '인테리어 디자인 · 유리·창호 · 실내인테리어 · 금속 공작물 설치'
-    }
-  };
-  var entBtns = $$('.ent-btn');
-  var bizName = $('#bizName');
-  var bizNo = $('#bizNo');
-  var bizTax = $('#bizTax');
-  var bizAddr = $('#bizAddr');
-  var bizScope = $('#bizScope');
-
-  function applyEntity(key){
-    var valid = (key === 'arcos' || key === 'eduruner');
-    var k = valid ? key : 'arcos';
-    var e = ENT[k];
-    if(bizName) bizName.textContent = e.name;
-    if(bizNo) bizNo.textContent = e.no;
-    if(bizTax) bizTax.textContent = e.tax;
-    if(bizAddr) bizAddr.textContent = e.addr;
-    if(bizScope) bizScope.textContent = e.scope;
-    entBtns.forEach(function(b){
-      var on = b.getAttribute('data-entity') === k;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-  }
-
-  entBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var key = b.getAttribute('data-entity');
-      if(key !== 'arcos' && key !== 'eduruner') return;
-      applyEntity(key);
-      /* 명시적으로 눌렀을 때만 저장한다 (시작 시 기본값은 절대 쓰지 않음) */
-      try{ localStorage.setItem('dt_entity', key); }catch(e){}
-    });
-  });
-
-  var savedEntity = null;
-  try{ savedEntity = localStorage.getItem('dt_entity'); }catch(e){ savedEntity = null; }
-  applyEntity(savedEntity === 'eduruner' || savedEntity === 'arcos' ? savedEntity : 'arcos');
 
   /* ---------- 초기 문의 문구 ---------- */
   updateMessage();
