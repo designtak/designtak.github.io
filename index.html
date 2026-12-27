@@ -1020,90 +1020,161 @@ a{ color: inherit; }
     </div>
   </section>
 
-  <!-- ============ 시공 분야 ============ -->
-  <section class="section" id="services" aria-labelledby="servicesTitle">
+  <!-- ============ 간편 견적 문의 ============ -->
+  <section class="section" id="inquiry" aria-labelledby="inquiryTitle">
     <div class="container">
       <div class="sec-head">
-        <h2 class="sec-title" id="servicesTitle">시공 분야</h2>
-        <p class="sec-count" id="svcCount" aria-live="polite">전체 7개</p>
+        <h2 class="sec-title" id="inquiryTitle">간편 견적 문의</h2>
       </div>
-      <p class="sec-lead">디자인탁의 핵심 시공 일곱 가지입니다. 탭을 눌러 분야별로 골라 보세요.</p>
+      <p class="sec-lead">공간과 원하는 공정만 골라 적으면 보낼 문의 문구가 바로 만들어집니다. 전화 <a href="tel:01066890230">010-6689-0230</a>으로 바로 물어보셔도 좋아요. 실제 후기와 별점은 <a href="https://soomgo.com/profile/users/1763226" target="_blank" rel="noopener noreferrer">숨고 프로필</a>에서 보실 수 있습니다.</p>
 
-      <div class="tabs-wrap">
-        <div class="tabs" role="tablist" aria-label="시공 분야 분류">
-          <button type="button" class="tab is-on" role="tab" aria-selected="true" aria-controls="svcList" tabindex="0" data-cat="all">전체</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="part">목공·부분</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="metal">금속·파티션</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="bath">욕실·주방</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="living">상가·주택</button>
+      <div class="inquiry-grid">
+
+        <form class="form-card" id="inquiryForm" novalidate>
+          <fieldset class="field">
+            <legend class="f-label">공간 유형</legend>
+            <div class="seg">
+              <label class="seg-opt"><input type="radio" name="space" value="주거"><span>주거</span></label>
+              <label class="seg-opt"><input type="radio" name="space" value="상가·오피스"><span>상가·오피스</span></label>
+              <label class="seg-opt"><input type="radio" name="space" value="부분 보수"><span>부분 보수</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="f-label">시공 항목 <span class="f-hint">여러 개 선택 가능</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="service" value="가벽 목공사"><span>가벽 목공사</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="금속공사 · 파티션"><span>금속공사 · 파티션</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="부분 리모델링"><span>부분 리모델링</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="욕실 리모델링"><span>욕실 리모델링</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="주방 리모델링"><span>주방 리모델링</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="상가 인테리어"><span>상가 인테리어</span></label>
+              <label class="chip"><input type="checkbox" name="service" value="주택 인테리어"><span>주택 인테리어</span></label>
+            </div>
+          </fieldset>
+
+          <div class="row-2">
+            <div class="field">
+              <label class="f-label" for="fRegion">지역</label>
+              <input class="text-input" id="fRegion" type="text" name="region" placeholder="예: 금천구 독산동" maxlength="50" autocomplete="off" enterkeyhint="next">
+            </div>
+            <div class="field">
+              <label class="f-label" for="fWhen">희망 시기</label>
+              <input class="text-input" id="fWhen" type="text" name="when" placeholder="예: 1월 중" maxlength="40" autocomplete="off" enterkeyhint="next">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="fMemo">간단 메모 <span class="f-hint">선택</span></label>
+            <textarea class="memo-input" id="fMemo" name="memo" rows="4" maxlength="400" placeholder="공간 평수, 현재 상태, 원하는 분위기 등을 자유롭게 적어 주세요."></textarea>
+          </div>
+        </form>
+
+        <div class="msg-col">
+          <div class="msg-card">
+            <div class="msg-head">
+              <h3 class="msg-title">보내실 문의 내용</h3>
+            </div>
+            <pre class="msg-out" id="msgOut"></pre>
+            <div class="msg-actions">
+              <button type="button" class="btn btn-primary" id="copyBtn">
+                <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.5"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H7"/></svg>
+                <span class="copy-label">복사하기</span>
+              </button>
+              <a class="btn btn-ghost" href="tel:01066890230">
+                <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 3.8h3l1.4 3.4-1.9 1.3a10.6 10.6 0 0 0 4.8 4.8l1.3-1.9 3.4 1.4v3a1.4 1.4 0 0 1-1.5 1.4A13.6 13.6 0 0 1 2.8 5.3a1.4 1.4 0 0 1 1.4-1.5z"/></svg>
+                <span>전화 바로 걸기</span>
+                <span class="btn-sub">010-6689-0230</span>
+              </a>
+              <a class="btn btn-ghost" id="mailBtn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=designtak01%40gmail.com&amp;su=%5B%EB%94%94%EC%9E%90%EC%9D%B8%ED%83%81%5D%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">
+                <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4.6" width="14.8" height="10.8" rx="1.5"/><path d="M3.4 5.8 10 10.8l6.6-5"/></svg>
+                <span>이메일로 보내기</span>
+                <span class="btn-email">designtak01@gmail.com</span>
+              </a>
+              <p class="msg-hint">이메일 버튼은 Gmail 작성 창으로 연결됩니다(적은 내용이 본문에 채워져요). 메일 앱을 쓰시면 <span class="sel">designtak01@gmail.com</span>을 길게 눌러 복사해 주세요.</p>
+              <button type="button" class="btn btn-ghost" id="kakaoBtn" aria-describedby="kakaoNote">
+                <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.4c-3.9 0-7 2.4-7 5.5 0 1.9 1.2 3.6 3.1 4.6l-.8 2.6 3-1.9c.6.1 1.1.2 1.7.2 3.9 0 7-2.4 7-5.5s-3.1-5.5-7-5.5z"/></svg>
+                <span class="kakao-label">카카오톡 채널로 문의</span>
+              </button>
+              <p class="kakao-note" id="kakaoNote">카카오톡 채널 연결 예정 · 개설 후 채널 링크만 넣으면 바로 연결됩니다 (현재는 문자/전화 010-6689-0230으로 바로 연결)</p>
+            </div>
+            <p class="msg-status" id="copyStatus" role="status" aria-live="polite">적은 내용을 복사해 문자·카카오톡으로 보내 주세요. 복사가 안 되면 위 문의 내용을 길게 눌러 복사해도 됩니다.</p>
+          </div>
         </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 실제 고객 후기 · 숨고 ★ 5.0 ============ -->
+  <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title" id="reviewsTitle">실제 고객 후기</h2>
+        <p class="sec-count">숨고 <span aria-hidden="true">★</span> 5.0 · 리뷰 77건</p>
+      </div>
+      <p class="sec-lead"><a href="https://soomgo.com/profile/users/1763226" target="_blank" rel="noopener noreferrer">숨고 프로필</a>에 실제로 남은 5.0 만점 후기 중 최근 3건과, 고객 34명이 직접 고른 디자인탁의 강점입니다.</p>
+
+      <div class="pick-block">
+        <div class="pick-head">
+          <h3 class="pick-title">고객이 많이 선택한 특징</h3>
+          <span class="pick-total">34명 참여</span>
+        </div>
+        <ul class="pick-list">
+          <li class="pick">
+            <span class="pick-name">응대가 친절해요</span>
+            <span class="pick-num">30<small>명</small></span>
+            <span class="pick-track" aria-hidden="true"><span class="pick-fill" style="width:88.2%"></span></span>
+          </li>
+          <li class="pick">
+            <span class="pick-name">결과물 완성도가 높아요</span>
+            <span class="pick-num">28<small>명</small></span>
+            <span class="pick-track" aria-hidden="true"><span class="pick-fill" style="width:82.4%"></span></span>
+          </li>
+          <li class="pick">
+            <span class="pick-name">진행 현황을 수시로 공유해요</span>
+            <span class="pick-num">15<small>명</small></span>
+            <span class="pick-track" aria-hidden="true"><span class="pick-fill" style="width:44.1%"></span></span>
+          </li>
+          <li class="pick">
+            <span class="pick-name">가격 대비 만족스러워요</span>
+            <span class="pick-num">13<small>명</small></span>
+            <span class="pick-track" aria-hidden="true"><span class="pick-fill" style="width:38.2%"></span></span>
+          </li>
+        </ul>
       </div>
 
-      <ul class="svc-list" id="svcList" role="tabpanel" aria-label="시공 분야 목록">
-        <li class="svc" data-cat="part">
-          <div class="svc-top">
-            <span class="svc-tag">목공·부분</span>
-            <span class="svc-no" aria-hidden="true">01</span>
+      <ul class="reviews">
+        <li class="review">
+          <div class="review-head">
+            <span class="review-who">H**</span>
+            <span class="review-stars" role="img" aria-label="별점 5.0"><span aria-hidden="true">★★★★★</span><b aria-hidden="true">5.0</b></span>
           </div>
-          <h3 class="svc-name">가벽 목공사</h3>
-          <p class="svc-desc">공간을 나누고 동선을 바꾸는 가벽과 내장 목공. 기존 구조와 설비를 확인한 뒤 시공합니다.</p>
-          <span class="svc-sub">가벽·파티션 · 문틀·몰딩 · 붙박이 수납 · 내장 목공</span>
+          <p class="review-meta">1달 전 · 가벽/파티션 인테리어</p>
+          <blockquote class="review-quote">“14년간 방배와 강남에서 여러 번 이전했는데, 그동안 의뢰했던 인테리어 업체 중 최고입니다. 디테일에 민감한 분들 100% 만족하실 거예요. 결과물도, 함께 일하는 과정도 기분 좋은 업체였습니다.”</blockquote>
         </li>
-        <li class="svc" data-cat="part">
-          <div class="svc-top">
-            <span class="svc-tag">목공·부분</span>
-            <span class="svc-no" aria-hidden="true">02</span>
+        <li class="review">
+          <div class="review-head">
+            <span class="review-who">심**</span>
+            <span class="review-stars" role="img" aria-label="별점 5.0"><span aria-hidden="true">★★★★★</span><b aria-hidden="true">5.0</b></span>
           </div>
-          <h3 class="svc-name">부분 리모델링</h3>
-          <p class="svc-desc">전체를 뜯지 않고 필요한 곳만 골라 고칩니다. 도배·타일·바닥 등 부분 보수와 오래된 마감 교체까지.</p>
-          <span class="svc-sub">도배 · 타일 · 바닥 보수 · 부분 도장 · 실내장식</span>
+          <p class="review-meta">1달 전 · 가벽/파티션 인테리어</p>
+          <blockquote class="review-quote">“마감 하나하나 군더더기 없이 완벽해서 볼 때마다 감탄합니다. 과도한 추가금 없이 처음부터 끝까지 책임감 있게 챙겨 주셔서 후회 없는 선택이었습니다.”</blockquote>
         </li>
-        <li class="svc" data-cat="bath">
-          <div class="svc-top">
-            <span class="svc-tag">욕실·주방</span>
-            <span class="svc-no" aria-hidden="true">03</span>
+        <li class="review">
+          <div class="review-head">
+            <span class="review-who">류**</span>
+            <span class="review-stars" role="img" aria-label="별점 5.0"><span aria-hidden="true">★★★★★</span><b aria-hidden="true">5.0</b></span>
           </div>
-          <h3 class="svc-name">욕실 리모델링</h3>
-          <p class="svc-desc">철거부터 방수, 타일, 도기·수전 교체까지 한 번에. 샤워부스 600각 타일처럼 현장 규격에 맞춰 시공합니다.</p>
-          <span class="svc-sub">방수 · 타일(600각) · 샤워부스 · 도기·수전 교체</span>
-        </li>
-        <li class="svc" data-cat="bath">
-          <div class="svc-top">
-            <span class="svc-tag">욕실·주방</span>
-            <span class="svc-no" aria-hidden="true">04</span>
-          </div>
-          <h3 class="svc-name">주방 리모델링</h3>
-          <p class="svc-desc">동선과 수납을 다시 짜는 주방. 싱크대·상판 교체부터 백스플래시 타일, 가벽 목공까지 함께 합니다.</p>
-          <span class="svc-sub">싱크대·상판 · 백스플래시 타일 · 수납 목공 · 도배</span>
-        </li>
-        <li class="svc" data-cat="living">
-          <div class="svc-top">
-            <span class="svc-tag">상가·주택</span>
-            <span class="svc-no" aria-hidden="true">05</span>
-          </div>
-          <h3 class="svc-name">상가 인테리어</h3>
-          <p class="svc-desc">매장·PT샵·사무실을 운영 방식과 동선에 맞게 시공합니다. 영업 일정을 고려해 공정을 나눕니다.</p>
-          <span class="svc-sub">가벽·목공 · 타일 · 실내장식 · 유리·창호</span>
-        </li>
-        <li class="svc" data-cat="living">
-          <div class="svc-top">
-            <span class="svc-tag">상가·주택</span>
-            <span class="svc-no" aria-hidden="true">06</span>
-          </div>
-          <h3 class="svc-name">주택 인테리어</h3>
-          <p class="svc-desc">아파트·주택 전체를 생활에 맞게. 도배·실내장식부터 욕실·주방, 수납 목공까지 한 팀이 챙깁니다.</p>
-          <span class="svc-sub">도배·실내장식 · 욕실·주방 · 목공 · 부분 보수</span>
-        </li>
-        <li class="svc" data-cat="metal">
-          <div class="svc-top">
-            <span class="svc-tag">금속·파티션</span>
-            <span class="svc-no" aria-hidden="true">07</span>
-          </div>
-          <h3 class="svc-name">금속공사 · 유리·금속 파티션</h3>
-          <p class="svc-desc">라운드 유리 파티션과 금속 프레임 파티션 등 금속 공작물 설치. 일반 목공과 함께 한 팀이 설계·제작·시공합니다.</p>
-          <span class="svc-sub">라운드 유리 파티션 · 금속 파티션 · 금속공사 · 유리·창호</span>
+          <p class="review-meta">2달 전 · 주택/사무실 리모델링</p>
+          <blockquote class="review-quote">“오래되고 낡은 공간이 매우 밝고 새롭게 바뀌었습니다. 현대 감각의 디자인, 현장 맞춤 시공, 합리적인 가격까지 모두 만족해요.”</blockquote>
         </li>
       </ul>
+
+      <div class="review-cta-wrap">
+        <a class="btn btn-primary review-cta" href="https://soomgo.com/profile/users/1763226" target="_blank" rel="noopener noreferrer">숨고 실제 후기 77건 전체 보기 →</a>
+        <p class="review-note">숨고 프로필(soomgo.com)이 새 창에서 열립니다.</p>
+      </div>
     </div>
   </section>
 
@@ -1295,75 +1366,90 @@ a{ color: inherit; }
     </div>
   </section>
 
-  <!-- ============ 실제 고객 후기 · 숨고 ★ 5.0 ============ -->
-  <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+  <!-- ============ 시공 분야 ============ -->
+  <section class="section" id="services" aria-labelledby="servicesTitle">
     <div class="container">
       <div class="sec-head">
-        <h2 class="sec-title" id="reviewsTitle">실제 고객 후기</h2>
-        <p class="sec-count">숨고 <span aria-hidden="true">★</span> 5.0 · 리뷰 77건</p>
+        <h2 class="sec-title" id="servicesTitle">시공 분야</h2>
+        <p class="sec-count" id="svcCount" aria-live="polite">전체 7개</p>
       </div>
-      <p class="sec-lead"><a href="https://soomgo.com/profile/users/1763226" target="_blank" rel="noopener noreferrer">숨고 프로필</a>에 실제로 남은 5.0 만점 후기 중 최근 3건과, 고객 34명이 직접 고른 디자인탁의 강점입니다.</p>
+      <p class="sec-lead">디자인탁의 핵심 시공 일곱 가지입니다. 탭을 눌러 분야별로 골라 보세요.</p>
 
-      <div class="pick-block">
-        <div class="pick-head">
-          <h3 class="pick-title">고객이 많이 선택한 특징</h3>
-          <span class="pick-total">34명 참여</span>
+      <div class="tabs-wrap">
+        <div class="tabs" role="tablist" aria-label="시공 분야 분류">
+          <button type="button" class="tab is-on" role="tab" aria-selected="true" aria-controls="svcList" tabindex="0" data-cat="all">전체</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="part">목공·부분</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="metal">금속·파티션</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="bath">욕실·주방</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="svcList" tabindex="-1" data-cat="living">상가·주택</button>
         </div>
-        <ul class="pick-list">
-          <li class="pick">
-            <span class="pick-name">응대가 친절해요</span>
-            <span class="pick-num">30<small>명</small></span>
-            <span class="pick-track" aria-hidden="true"><span class="pick-fill" style="width:88.2%"></span></span>
-          </li>
-          <li class="pick">
-            <span class="pick-name">결과물 완성도가 높아요</span>
-            <span class="pick-num">28<small>명</small></span>
-            <span class="pick-track" aria-hidden="true"><span class="pick-fill" style="width:82.4%"></span></span>
-          </li>
-          <li class="pick">
-            <span class="pick-name">진행 현황을 수시로 공유해요</span>
-            <span class="pick-num">15<small>명</small></span>
-            <span class="pick-track" aria-hidden="true"><span class="pick-fill" style="width:44.1%"></span></span>
-          </li>
-          <li class="pick">
-            <span class="pick-name">가격 대비 만족스러워요</span>
-            <span class="pick-num">13<small>명</small></span>
-            <span class="pick-track" aria-hidden="true"><span class="pick-fill" style="width:38.2%"></span></span>
-          </li>
-        </ul>
       </div>
 
-      <ul class="reviews">
-        <li class="review">
-          <div class="review-head">
-            <span class="review-who">H**</span>
-            <span class="review-stars" role="img" aria-label="별점 5.0"><span aria-hidden="true">★★★★★</span><b aria-hidden="true">5.0</b></span>
+      <ul class="svc-list" id="svcList" role="tabpanel" aria-label="시공 분야 목록">
+        <li class="svc" data-cat="part">
+          <div class="svc-top">
+            <span class="svc-tag">목공·부분</span>
+            <span class="svc-no" aria-hidden="true">01</span>
           </div>
-          <p class="review-meta">1달 전 · 가벽/파티션 인테리어</p>
-          <blockquote class="review-quote">“14년간 방배와 강남에서 여러 번 이전했는데, 그동안 의뢰했던 인테리어 업체 중 최고입니다. 디테일에 민감한 분들 100% 만족하실 거예요. 결과물도, 함께 일하는 과정도 기분 좋은 업체였습니다.”</blockquote>
+          <h3 class="svc-name">가벽 목공사</h3>
+          <p class="svc-desc">공간을 나누고 동선을 바꾸는 가벽과 내장 목공. 기존 구조와 설비를 확인한 뒤 시공합니다.</p>
+          <span class="svc-sub">가벽·파티션 · 문틀·몰딩 · 붙박이 수납 · 내장 목공</span>
         </li>
-        <li class="review">
-          <div class="review-head">
-            <span class="review-who">심**</span>
-            <span class="review-stars" role="img" aria-label="별점 5.0"><span aria-hidden="true">★★★★★</span><b aria-hidden="true">5.0</b></span>
+        <li class="svc" data-cat="part">
+          <div class="svc-top">
+            <span class="svc-tag">목공·부분</span>
+            <span class="svc-no" aria-hidden="true">02</span>
           </div>
-          <p class="review-meta">1달 전 · 가벽/파티션 인테리어</p>
-          <blockquote class="review-quote">“마감 하나하나 군더더기 없이 완벽해서 볼 때마다 감탄합니다. 과도한 추가금 없이 처음부터 끝까지 책임감 있게 챙겨 주셔서 후회 없는 선택이었습니다.”</blockquote>
+          <h3 class="svc-name">부분 리모델링</h3>
+          <p class="svc-desc">전체를 뜯지 않고 필요한 곳만 골라 고칩니다. 도배·타일·바닥 등 부분 보수와 오래된 마감 교체까지.</p>
+          <span class="svc-sub">도배 · 타일 · 바닥 보수 · 부분 도장 · 실내장식</span>
         </li>
-        <li class="review">
-          <div class="review-head">
-            <span class="review-who">류**</span>
-            <span class="review-stars" role="img" aria-label="별점 5.0"><span aria-hidden="true">★★★★★</span><b aria-hidden="true">5.0</b></span>
+        <li class="svc" data-cat="bath">
+          <div class="svc-top">
+            <span class="svc-tag">욕실·주방</span>
+            <span class="svc-no" aria-hidden="true">03</span>
           </div>
-          <p class="review-meta">2달 전 · 주택/사무실 리모델링</p>
-          <blockquote class="review-quote">“오래되고 낡은 공간이 매우 밝고 새롭게 바뀌었습니다. 현대 감각의 디자인, 현장 맞춤 시공, 합리적인 가격까지 모두 만족해요.”</blockquote>
+          <h3 class="svc-name">욕실 리모델링</h3>
+          <p class="svc-desc">철거부터 방수, 타일, 도기·수전 교체까지 한 번에. 샤워부스 600각 타일처럼 현장 규격에 맞춰 시공합니다.</p>
+          <span class="svc-sub">방수 · 타일(600각) · 샤워부스 · 도기·수전 교체</span>
+        </li>
+        <li class="svc" data-cat="bath">
+          <div class="svc-top">
+            <span class="svc-tag">욕실·주방</span>
+            <span class="svc-no" aria-hidden="true">04</span>
+          </div>
+          <h3 class="svc-name">주방 리모델링</h3>
+          <p class="svc-desc">동선과 수납을 다시 짜는 주방. 싱크대·상판 교체부터 백스플래시 타일, 가벽 목공까지 함께 합니다.</p>
+          <span class="svc-sub">싱크대·상판 · 백스플래시 타일 · 수납 목공 · 도배</span>
+        </li>
+        <li class="svc" data-cat="living">
+          <div class="svc-top">
+            <span class="svc-tag">상가·주택</span>
+            <span class="svc-no" aria-hidden="true">05</span>
+          </div>
+          <h3 class="svc-name">상가 인테리어</h3>
+          <p class="svc-desc">매장·PT샵·사무실을 운영 방식과 동선에 맞게 시공합니다. 영업 일정을 고려해 공정을 나눕니다.</p>
+          <span class="svc-sub">가벽·목공 · 타일 · 실내장식 · 유리·창호</span>
+        </li>
+        <li class="svc" data-cat="living">
+          <div class="svc-top">
+            <span class="svc-tag">상가·주택</span>
+            <span class="svc-no" aria-hidden="true">06</span>
+          </div>
+          <h3 class="svc-name">주택 인테리어</h3>
+          <p class="svc-desc">아파트·주택 전체를 생활에 맞게. 도배·실내장식부터 욕실·주방, 수납 목공까지 한 팀이 챙깁니다.</p>
+          <span class="svc-sub">도배·실내장식 · 욕실·주방 · 목공 · 부분 보수</span>
+        </li>
+        <li class="svc" data-cat="metal">
+          <div class="svc-top">
+            <span class="svc-tag">금속·파티션</span>
+            <span class="svc-no" aria-hidden="true">07</span>
+          </div>
+          <h3 class="svc-name">금속공사 · 유리·금속 파티션</h3>
+          <p class="svc-desc">라운드 유리 파티션과 금속 프레임 파티션 등 금속 공작물 설치. 일반 목공과 함께 한 팀이 설계·제작·시공합니다.</p>
+          <span class="svc-sub">라운드 유리 파티션 · 금속 파티션 · 금속공사 · 유리·창호</span>
         </li>
       </ul>
-
-      <div class="review-cta-wrap">
-        <a class="btn btn-primary review-cta" href="https://soomgo.com/profile/users/1763226" target="_blank" rel="noopener noreferrer">숨고 실제 후기 77건 전체 보기 →</a>
-        <p class="review-note">숨고 프로필(soomgo.com)이 새 창에서 열립니다.</p>
-      </div>
     </div>
   </section>
 
@@ -1405,92 +1491,6 @@ a{ color: inherit; }
           </div>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <!-- ============ 간편 견적 문의 ============ -->
-  <section class="section" id="inquiry" aria-labelledby="inquiryTitle">
-    <div class="container">
-      <div class="sec-head">
-        <h2 class="sec-title" id="inquiryTitle">간편 견적 문의</h2>
-      </div>
-      <p class="sec-lead">공간과 원하는 공정만 골라 적으면 보낼 문의 문구가 바로 만들어집니다. 전화 <a href="tel:01066890230">010-6689-0230</a>으로 바로 물어보셔도 좋아요. 실제 후기와 별점은 <a href="https://soomgo.com/profile/users/1763226" target="_blank" rel="noopener noreferrer">숨고 프로필</a>에서 보실 수 있습니다.</p>
-
-      <div class="inquiry-grid">
-
-        <form class="form-card" id="inquiryForm" novalidate>
-          <fieldset class="field">
-            <legend class="f-label">공간 유형</legend>
-            <div class="seg">
-              <label class="seg-opt"><input type="radio" name="space" value="주거"><span>주거</span></label>
-              <label class="seg-opt"><input type="radio" name="space" value="상가·오피스"><span>상가·오피스</span></label>
-              <label class="seg-opt"><input type="radio" name="space" value="부분 보수"><span>부분 보수</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field">
-            <legend class="f-label">시공 항목 <span class="f-hint">여러 개 선택 가능</span></legend>
-            <div class="chips">
-              <label class="chip"><input type="checkbox" name="service" value="가벽 목공사"><span>가벽 목공사</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="금속공사 · 파티션"><span>금속공사 · 파티션</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="부분 리모델링"><span>부분 리모델링</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="욕실 리모델링"><span>욕실 리모델링</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="주방 리모델링"><span>주방 리모델링</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="상가 인테리어"><span>상가 인테리어</span></label>
-              <label class="chip"><input type="checkbox" name="service" value="주택 인테리어"><span>주택 인테리어</span></label>
-            </div>
-          </fieldset>
-
-          <div class="row-2">
-            <div class="field">
-              <label class="f-label" for="fRegion">지역</label>
-              <input class="text-input" id="fRegion" type="text" name="region" placeholder="예: 금천구 독산동" maxlength="50" autocomplete="off" enterkeyhint="next">
-            </div>
-            <div class="field">
-              <label class="f-label" for="fWhen">희망 시기</label>
-              <input class="text-input" id="fWhen" type="text" name="when" placeholder="예: 1월 중" maxlength="40" autocomplete="off" enterkeyhint="next">
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="f-label" for="fMemo">간단 메모 <span class="f-hint">선택</span></label>
-            <textarea class="memo-input" id="fMemo" name="memo" rows="4" maxlength="400" placeholder="공간 평수, 현재 상태, 원하는 분위기 등을 자유롭게 적어 주세요."></textarea>
-          </div>
-        </form>
-
-        <div class="msg-col">
-          <div class="msg-card">
-            <div class="msg-head">
-              <h3 class="msg-title">보내실 문의 내용</h3>
-            </div>
-            <pre class="msg-out" id="msgOut"></pre>
-            <div class="msg-actions">
-              <button type="button" class="btn btn-primary" id="copyBtn">
-                <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.5"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H7"/></svg>
-                <span class="copy-label">복사하기</span>
-              </button>
-              <a class="btn btn-ghost" href="tel:01066890230">
-                <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 3.8h3l1.4 3.4-1.9 1.3a10.6 10.6 0 0 0 4.8 4.8l1.3-1.9 3.4 1.4v3a1.4 1.4 0 0 1-1.5 1.4A13.6 13.6 0 0 1 2.8 5.3a1.4 1.4 0 0 1 1.4-1.5z"/></svg>
-                <span>전화 바로 걸기</span>
-                <span class="btn-sub">010-6689-0230</span>
-              </a>
-              <a class="btn btn-ghost" id="mailBtn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=designtak01%40gmail.com&amp;su=%5B%EB%94%94%EC%9E%90%EC%9D%B8%ED%83%81%5D%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">
-                <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4.6" width="14.8" height="10.8" rx="1.5"/><path d="M3.4 5.8 10 10.8l6.6-5"/></svg>
-                <span>이메일로 보내기</span>
-                <span class="btn-email">designtak01@gmail.com</span>
-              </a>
-              <p class="msg-hint">이메일 버튼은 Gmail 작성 창으로 연결됩니다(적은 내용이 본문에 채워져요). 메일 앱을 쓰시면 <span class="sel">designtak01@gmail.com</span>을 길게 눌러 복사해 주세요.</p>
-              <button type="button" class="btn btn-ghost" id="kakaoBtn" aria-describedby="kakaoNote">
-                <svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.4c-3.9 0-7 2.4-7 5.5 0 1.9 1.2 3.6 3.1 4.6l-.8 2.6 3-1.9c.6.1 1.1.2 1.7.2 3.9 0 7-2.4 7-5.5s-3.1-5.5-7-5.5z"/></svg>
-                <span class="kakao-label">카카오톡 채널로 문의</span>
-              </button>
-              <p class="kakao-note" id="kakaoNote">카카오톡 채널 연결 예정 · 개설 후 채널 링크만 넣으면 바로 연결됩니다 (현재는 문자/전화 010-6689-0230으로 바로 연결)</p>
-            </div>
-            <p class="msg-status" id="copyStatus" role="status" aria-live="polite">적은 내용을 복사해 문자·카카오톡으로 보내 주세요. 복사가 안 되면 위 문의 내용을 길게 눌러 복사해도 됩니다.</p>
-          </div>
-        </div>
-
-      </div>
     </div>
   </section>
 
